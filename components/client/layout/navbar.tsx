@@ -2,17 +2,22 @@
 
 import { useState, useEffect, type MouseEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import "./navbar.css";
 
 const navItems = [
-  { label: "गृहपृष्ठ", href: "/" },
-  { label: "हाम्रो परिचय", href: "/about-us" },
-  { label: "उद्देश्य", href: "/mission" },
-  { label: "कार्यक्रम", href: "/programs" },
-  { label: "ग्यालरी", href: "/gallery" },
+  { label: "गृहपृष्ठ", href: "/", sectionId: "home" },
+  { label: "हाम्रो परिचय", href: "/about-us", sectionId: "about-us" },
+  { label: "उद्देश्य", href: "/mission", sectionId: "mission" },
+  { label: "कार्यक्रम", href: "/programs", sectionId: "programs" },
+  { label: "ग्यालरी", href: "/gallery", sectionId: "gallery" },
 ];
 
+// Every section the navbar can highlight while scrolling.
+const sectionIds = navItems.map((item) => item.sectionId);
+
 export default function Navbar() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
@@ -28,7 +33,7 @@ export default function Navbar() {
       frame = 0;
       const header = document.querySelector<HTMLElement>(".header");
       const marker = (header?.getBoundingClientRect().bottom ?? 0) + 1;
-      const section = ["home", "mission"].find((sectionId) => {
+      const section = sectionIds.find((sectionId) => {
         const element = document.getElementById(sectionId);
         if (!element) return false;
 
@@ -57,9 +62,13 @@ export default function Navbar() {
       window.removeEventListener("resize", handleViewportChange);
       window.removeEventListener("popstate", handleViewportChange);
     };
-  }, []);
+  }, [pathname]);
 
   const closeMenu = () => setMenuOpen(false);
+
+  const isItemActive = (item: (typeof navItems)[number]) =>
+    activeSection === item.sectionId ||
+    (item.href !== "/" && pathname === item.href);
 
   const handleSectionNavigation = (
     event: MouseEvent<HTMLAnchorElement>,
@@ -75,19 +84,32 @@ export default function Navbar() {
       return;
     }
 
+    if (pathname !== "/") {
+      closeMenu();
+      return;
+    }
+
     const target = document.getElementById(sectionId);
     const header = document.querySelector<HTMLElement>(".header");
     const container = header?.querySelector<HTMLElement>(".container");
 
-    if (!target || !header || !container) return;
+    if (!target || !header || !container) {
+      closeMenu();
+      return;
+    }
 
     event.preventDefault();
     closeMenu();
 
-    const hash = `#${sectionId}`;
-    if (window.location.hash !== hash) {
-      window.history.pushState(null, "", hash);
+    const url = sectionId === "home" ? "/" : `/#${sectionId}`;
+    if (window.location.pathname + window.location.hash !== url) {
+      window.history.pushState(null, "", url);
     }
+
+    // const hash = `#${sectionId}`;
+    // if (window.location.hash !== hash) {
+    //   window.history.pushState(null, "", hash);
+    // }
 
     let top = 0;
     if (sectionId !== "home") {
@@ -134,11 +156,12 @@ export default function Navbar() {
       window.scrollY +
       footer.getBoundingClientRect().top -
       header.getBoundingClientRect().height;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const maxScroll =
+      document.documentElement.scrollHeight - window.innerHeight;
     const top = Math.min(Math.max(0, targetTop), maxScroll);
 
-    if (window.location.hash !== "#contact") {
-      window.history.pushState(null, "", "#contact");
+    if (window.location.hash !== "contact") {
+      window.history.pushState(null, "", "contact");
     }
 
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -154,9 +177,9 @@ export default function Navbar() {
       <nav className="navbar" aria-label="मुख्य नेभिगेसन">
         <div className="container">
           <Link
-            href="#home"
+            href="/"
             className="brand"
-            onClick={(event) => handleSectionNavigation(event, "home")}
+            onClick={(event) => handleSectionNavigation(event, "#home")}
             aria-label="भक्तियोग फाउन्डेसन नेपालको गृहपृष्ठ"
           >
             <span className="logo" aria-hidden="true">
@@ -192,18 +215,16 @@ export default function Navbar() {
                   <Link
                     href={item.href}
                     className={`navLink ${
-                      activeSection === item.href.slice(1) ? "isActive" : ""
+                      activeSection === item.sectionId ? "isActive" : ""
                     }`}
                     aria-current={
-                      activeSection === item.href.slice(1) ? "location" : undefined
+                      activeSection === item.sectionId ? "location" : undefined
                     }
-                    onClick={(event) => {
-                      if (item.href === "#home" || item.href === "#mission") {
-                        handleSectionNavigation(event, item.href.slice(1));
-                      } else {
-                        closeMenu();
-                      }
-                    }}
+                    onClick={(event) =>
+                      item.sectionId
+                        ? handleSectionNavigation(event, item.sectionId)
+                        : closeMenu()
+                    }
                   >
                     {item.label}
                   </Link>
@@ -212,7 +233,7 @@ export default function Navbar() {
             </ul>
 
             <Link
-              href="#contact"
+              href="/contact-us"
               className="contactButton"
               onClick={closeMenu}
             >

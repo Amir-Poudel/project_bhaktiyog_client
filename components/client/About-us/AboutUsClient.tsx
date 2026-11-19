@@ -1,13 +1,37 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
+import { Mukta, Yatra_One } from "next/font/google";
 import "./about-us.css";
+
+/* ------------------------------------------------------------------ */
+/* Fonts                                                               */
+/* Mukta  → clean, modern Devanagari for the reading text              */
+/* Yatra One → expressive Devanagari display face for headings         */
+/* ------------------------------------------------------------------ */
+const bodyFont = Mukta({
+  subsets: ["devanagari", "latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const headingFont = Yatra_One({
+  subsets: ["devanagari", "latin"],
+  weight: "400",
+  display: "swap",
+});
 
 const introduction = [
   "भक्ति योग फाउण्डेशन नेपाल सनातन वैदिक ज्ञान",
   "आध्यात्मिक साधना, योग, ध्यान, संस्कार, शिक्षा, स्वास्थ्य, गौसेवा,",
   "गुरुकुल, मानव सेवा, धर्म जागरण, संस्कृति संरक्षण तथा",
-  " वातावरण संरक्षणलाई एकीकृत गर्दै सम्पूर्ण मानव जातिको",
+  "वातावरण संरक्षणलाई एकीकृत गर्दै सम्पूर्ण मानव जातिको",
   "कल्याणका लागि समर्पित आध्यात्मिक एवं सामाजिक संस्था हो।",
   "वि.सं. २०७३ साल श्रीकृष्ण जन्माष्टमीको पावन अवसरमा",
   "स्थापित यस फाउण्डेशनले आध्यात्मिक जागृतिद्वारा मानव आत्माको कल्याण,",
@@ -18,8 +42,38 @@ const introduction = [
   "मानव सेवादेखि समस्त जीवप्रतिको करुणासम्म—समग्र कल्याणको अभियान।>>",
 ];
 
+/* Lines from this index onward (the "core spirit" + quote) get an accent. */
+const ACCENT_FROM_INDEX = 9;
+
 const INITIAL_PARAGRAPHS = 2;
 const MAX_VISIBLE_LINES = 9;
+
+/* Typography: generous leading so Devanagari matras and conjuncts breathe. */
+const LINE_HEIGHT = 2.15;
+const PARAGRAPH_GAP = "0.5rem";
+
+const lineStyle: CSSProperties = {
+  margin: 0,
+  fontFamily: bodyFont.style.fontFamily,
+  fontSize: "clamp(1.2rem, 1.05rem + 0.7vw, 1.75rem)",
+  fontWeight: 400,
+  lineHeight: LINE_HEIGHT,
+  letterSpacing: 0, // never track Devanagari; it breaks conjuncts
+  textShadow: "0 2px 20px rgba(0, 0, 0, 0.55)",
+};
+
+const accentLineStyle: CSSProperties = {
+  ...lineStyle,
+  fontWeight: 600,
+  color: "#f3d28b",
+};
+
+const headingStyle: CSSProperties = {
+  fontFamily: headingFont.style.fontFamily,
+  fontWeight: 400,
+  lineHeight: 1.5,
+  letterSpacing: 0,
+};
 
 export default function AboutUsClient() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -30,16 +84,25 @@ export default function AboutUsClient() {
     initialHeight: 0,
     fullHeight: 0,
     windowHeight: 0,
-    lineHeight: 0,
-    gap: 0,
   });
 
   const [travelled, setTravelled] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(false);
 
-  const { initialHeight, fullHeight, windowHeight, lineHeight, gap } =
-    measurements;
+  const { initialHeight, fullHeight, windowHeight } = measurements;
 
   const scrollDistance = Math.max(0, fullHeight - initialHeight);
+
+  /* Respect the user's reduced-motion setting for the background zoom. */
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(query.matches);
+
+    update();
+    query.addEventListener("change", update);
+
+    return () => query.removeEventListener("change", update);
+  }, []);
 
   const measureStory = useCallback(() => {
     const section = sectionRef.current;
@@ -52,22 +115,27 @@ export default function AboutUsClient() {
 
     if (!paragraphs.length) return;
 
-    const trackStyle = getComputedStyle(track);
-    const currentGap = parseFloat(trackStyle.rowGap) || 0;
-    const currentLineHeight =
-      parseFloat(getComputedStyle(paragraphs[0]).lineHeight) || 30;
+    const gap = parseFloat(getComputedStyle(track).rowGap) || 0;
+
+    // Real height of the first `count` paragraphs, including the gaps.
+    // Using measured heights (not a fixed line height) keeps this correct
+    // when a long line wraps onto two rows on small screens.
+    const heightOf = (count: number) => {
+      const used = paragraphs.slice(0, count);
+      return (
+        used.reduce((total, paragraph) => total + paragraph.offsetHeight, 0) +
+        gap * Math.max(0, used.length - 1)
+      );
+    };
 
     // Initial view displays the first two paragraphs.
-    const initial =
-      paragraphs
-        .slice(0, INITIAL_PARAGRAPHS)
-        .reduce((total, paragraph) => total + paragraph.offsetHeight, 0) +
-      currentGap * Math.max(0, INITIAL_PARAGRAPHS - 1);
+    const initial = heightOf(INITIAL_PARAGRAPHS);
 
-    // Keep approximately nine text lines in the moving window.
-    const maxWindow =
-      currentLineHeight * MAX_VISIBLE_LINES +
-      currentGap * (MAX_VISIBLE_LINES - 1);
+    // The moving window shows about nine lines, but never taller than
+    // ~58% of the screen so the heading and text always fit together.
+    const maxByLines = heightOf(MAX_VISIBLE_LINES);
+    const maxByScreen = window.innerHeight * 0.58;
+    const maxWindow = Math.max(initial, Math.min(maxByLines, maxByScreen));
 
     const full = track.scrollHeight;
 
@@ -76,16 +144,12 @@ export default function AboutUsClient() {
         initialHeight: initial,
         fullHeight: full,
         windowHeight: maxWindow,
-        lineHeight: currentLineHeight,
-        gap: currentGap,
       };
 
       if (
         Math.abs(old.initialHeight - next.initialHeight) < 1 &&
         Math.abs(old.fullHeight - next.fullHeight) < 1 &&
-        Math.abs(old.windowHeight - next.windowHeight) < 1 &&
-        Math.abs(old.lineHeight - next.lineHeight) < 1 &&
-        Math.abs(old.gap - next.gap) < 1
+        Math.abs(old.windowHeight - next.windowHeight) < 1
       ) {
         return old;
       }
@@ -101,6 +165,7 @@ export default function AboutUsClient() {
 
   useEffect(() => {
     let frame = 0;
+    let cancelled = false;
 
     const updateScroll = () => {
       cancelAnimationFrame(frame);
@@ -122,6 +187,7 @@ export default function AboutUsClient() {
     };
 
     const refresh = () => {
+      if (cancelled) return;
       measureStory();
       updateScroll();
     };
@@ -138,9 +204,12 @@ export default function AboutUsClient() {
     if (trackRef.current) observer.observe(trackRef.current);
     if (viewportRef.current) observer.observe(viewportRef.current);
 
+    // Re-measure once the web font has loaded: a new font changes the
+    // height of every line.
     document.fonts?.ready.then(refresh);
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", updateScroll);
       window.removeEventListener("resize", refresh);
@@ -151,20 +220,25 @@ export default function AboutUsClient() {
   // First, grow the visible area from two lines to nine.
   const visibleHeight = Math.min(windowHeight, initialHeight + travelled);
 
-  // Once the window reaches nine lines, move the text upward.
+  // Once the window is full, move the text upward.
   // This makes room for new lines while older lines disappear.
   const translateDistance = Math.max(
     0,
     travelled - Math.max(0, windowHeight - initialHeight),
   );
 
+  // Soft fade where lines leave the top of the window.
+  const topFade = Math.min(translateDistance, 56);
+  const fadeMask = `linear-gradient(to bottom, transparent 0, #000 ${topFade}px, #000 100%)`;
+
+  // Background keeps zooming in as you scroll through the story.
   const zoomProgress =
     scrollDistance > 0 ? Math.min(1, travelled / scrollDistance) : 0;
 
-  const backgroundZoom = 1.04 + zoomProgress * 0.14;
+  const backgroundZoom = reduceMotion ? 1.04 : 1.04 + zoomProgress * 0.14;
 
   return (
-    <main className="about-page">
+    <main id="about-us" className={`about-page ${bodyFont.className}`}>
       <section
         ref={sectionRef}
         className="spiritual-story"
@@ -175,6 +249,7 @@ export default function AboutUsClient() {
             className="spiritual-background"
             style={{
               transform: `scale(${backgroundZoom})`,
+              willChange: "transform",
             }}
           />
 
@@ -182,7 +257,9 @@ export default function AboutUsClient() {
 
           <div className="spiritual-content">
             <header className="spiritual-title-area">
-              <h1 className="spiritual-heading">हाम्रो परिचय</h1>
+              <h1 className="spiritual-heading" style={headingStyle}>
+                हाम्रो परिचय
+              </h1>
             </header>
 
             <div
@@ -190,17 +267,30 @@ export default function AboutUsClient() {
               className="spiritual-text-viewport"
               style={{
                 height: `${Math.max(0, visibleHeight)}px`,
+                overflow: "hidden",
+                WebkitMaskImage: fadeMask,
+                maskImage: fadeMask,
               }}
             >
               <div
                 ref={trackRef}
                 className="spiritual-copy"
                 style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  rowGap: PARAGRAPH_GAP,
                   transform: `translate3d(0, -${translateDistance}px, 0)`,
+                  willChange: "transform",
                 }}
               >
                 {introduction.map((line, index) => (
-                  <p className="spiritual-line" key={index}>
+                  <p
+                    className="spiritual-line"
+                    key={index}
+                    style={
+                      index >= ACCENT_FROM_INDEX ? accentLineStyle : lineStyle
+                    }
+                  >
                     {line}
                   </p>
                 ))}
@@ -211,14 +301,12 @@ export default function AboutUsClient() {
       </section>
 
       <section className="about-next-section">
-        <p className="next-eyebrow">THE PATH CONTINUES</p>
+        <p className="next-eyebrow">अनन्त यात्रा</p>
+        <br />
 
-        <h2>Discover the Journey Within</h2>
+        <h2 style={headingStyle}>आफु भित्रको यात्रा खोज्नुहोस्</h2>
 
-        <p>
-          A journey towards awareness, compassion, wisdom, and a more peaceful
-          way of living.
-        </p>
+        <p>सचेतना, करुणा, प्रज्ञा र अझ शान्तिपूर्ण जीवनशैली तर्फको यात्रा।</p>
       </section>
     </main>
   );

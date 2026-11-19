@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AboutUsClient from "@/components/client/About-us/AboutUsClient";
+import AboutUsClient from "@/components/client/about-us/AboutUsClient";
 
 export const metadata: Metadata = {
   title: "हाम्रो परिचय | भक्तियोग फाउन्डेसन नेपाल",

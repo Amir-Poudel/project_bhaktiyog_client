@@ -74,7 +74,11 @@ export default function Mission() {
       const bounds = section.getBoundingClientRect();
       const progress = Math.min(
         1,
-        Math.max(0, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)),
+        Math.max(
+          0,
+          (window.innerHeight - bounds.top) /
+            (window.innerHeight + bounds.height),
+        ),
       );
       section.style.setProperty("--mission-zoom", `${1 + progress * 0.005}`);
     };
@@ -109,8 +113,8 @@ export default function Mission() {
           </p>
           <p className="missionLead">
             सनातन वैदिक परम्पराका मूल्य, भक्ति, योग, ध्यान र साधनालाई मानव
-            जीवनसँग जोड्दै व्यक्तिको आत्मिक विकास, सामाजिक उत्थान र सम्पूर्ण मानव
-            जातिको कल्याणका लागि कार्य गर्नु हाम्रो मूल संकल्प हो।
+            जीवनसँग जोड्दै व्यक्तिको आत्मिक विकास, सामाजिक उत्थान र सम्पूर्ण
+            मानव जातिको कल्याणका लागि कार्य गर्नु हाम्रो मूल संकल्प हो।
           </p>
         </div>
 
