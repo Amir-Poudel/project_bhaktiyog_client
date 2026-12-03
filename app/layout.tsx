@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Footer from "@/components/client/layout/footer";
-import Navbar from "@/components/client/layout/navbar";
 import Providers from "@/providers";
 import { Toaster } from "react-hot-toast";
+import { Noto_Sans_Devanagari, Noto_Serif_Devanagari } from "next/font/google";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const nepaliSans = Noto_Sans_Devanagari({
+  subsets: ["devanagari", "latin"],
+  variable: "--font-nepali-sans",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const nepaliSerif = Noto_Serif_Devanagari({
+  subsets: ["devanagari", "latin"],
+  variable: "--font-nepali-serif",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "भक्तियोग फाउण्डेशन नेपाल",
+  title: "भक्ति योग फाउण्डेशन नेपाल",
 
   description:
-    "Promoting Sanatan Vedic Dharma, Bhakti Yoga, and spiritual awareness.",
+    "आध्यात्मिक जागृति, वैदिक संस्कार, मानव उत्थान र सम्पूर्ण मानव कल्याणको अभियान।",
 };
 
 export default function RootLayout({
@@ -29,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="ne" className={`${nepaliSans.variable} ${nepaliSerif.variable}`}>
       <body>
         <Providers>
           {children}

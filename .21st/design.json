@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "project": {
+    "name": "bhakti-yog-foundation-nepal",
+    "productType": "Nepali spiritual and social welfare foundation website",
+    "stack": [
+      "nextjs",
+      "react",
+      "tailwind-v4"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "app/(client)/site.css"
+    ],
+    "components": [],
+    "assets": [
+      "public/images"
+    ],
+    "instructions": [
+      "design.md",
+      "AGENTS.md"
+    ]
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "--color-primary": {
+        "value": "#c34b0a",
+        "source": "app/(client)/site.css"
+      },
+      "--color-canvas": {
+        "value": "#fdf9f2",
+        "source": "app/(client)/site.css"
+      },
+      "--color-ink": {
+        "value": "#3d271c",
+        "source": "app/(client)/site.css"
+      },
+      "--color-maroon": {
+        "value": "#783022",
+        "source": "app/(client)/site.css"
+      },
+      "--color-sand": {
+        "value": "#f3e8d5",
+        "source": "app/(client)/site.css"
+      },
+      "--color-green": {
+        "value": "#426443",
+        "source": "app/(client)/site.css"
+      }
+    },
+    "typography": {
+      "--font-nepali-sans": {
+        "value": "Noto Sans Devanagari",
+        "source": "app/(client)/layout.tsx"
+      },
+      "--font-nepali-serif": {
+        "value": "Noto Serif Devanagari",
+        "source": "app/(client)/layout.tsx"
+      }
+    },
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [
+      "Follow design.md except for the home hero; preserve existing Nepali content, routes and approved imagery."
+    ],
+    "avoid": [
+      "Invented claims, status, imagery or contact details.",
+      "Heavy motion, excessive decoration and generic SaaS styling."
+    ]
+  },
+  "decisions": [],
+  "evidence": [
+    {
+      "fact": "Design brief and canonical public-site tokens",
+      "source": "design.md"
+    },
+    {
+      "fact": "Public-site theme",
+      "source": "app/(client)/site.css"
+    }
+  ],
+  "generatedAt": "2026-12-03T05:42:50.094Z"
+}

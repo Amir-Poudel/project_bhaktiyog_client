@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 
 const LoginPage = () => {
   return (
-    <main className="h-screen flex justify-center items-center">
+    <main className="min-h-svh px-4 py-6 flex justify-center items-center">
       {/* login section */}
-      <section className="border border-gray-300 px-5 py-6 rounded-lg min-w-90 ">
+      <section className="border border-gray-300 px-5 py-6 rounded-lg w-full max-w-90 ">
         {/* heading */}
         <div>
           <h1 className="text-teal-500 text-2xl font-bold text-center">

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -120 240 240" fill="none" stroke="#decba8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <defs><g id="ray"><path d="M0-20 C-24-47 8-67-3-106 C29-82 22-45 0-20Z"/><path d="M1-35 Q14-58 4-81" stroke-width=".75"/></g></defs>
+  <circle r="10"/>
+  <circle r="17"/>
+  <circle r="112"/>
+  <use href="#ray" transform="rotate(0)"/>
+  <use href="#ray" transform="rotate(32.727)"/>
+  <use href="#ray" transform="rotate(65.455)"/>
+  <use href="#ray" transform="rotate(98.182)"/>
+  <use href="#ray" transform="rotate(130.909)"/>
+  <use href="#ray" transform="rotate(163.636)"/>
+  <use href="#ray" transform="rotate(196.364)"/>
+  <use href="#ray" transform="rotate(229.091)"/>
+  <use href="#ray" transform="rotate(261.818)"/>
+  <use href="#ray" transform="rotate(294.545)"/>
+  <use href="#ray" transform="rotate(327.273)"/>
+</svg>

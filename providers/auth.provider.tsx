@@ -11,6 +11,7 @@ const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     queryFn: getProfile,
     queryKey: ["auth-profile"],
     retry: false,
+    enabled: !!process.env.NEXT_PUBLIC_API_URL,
     refetchOnWindowFocus: "always",
     refetchInterval: 5 * 60 * 1000,
   });

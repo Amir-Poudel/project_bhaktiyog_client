@@ -27,7 +27,7 @@
   position: absolute;
   z-index: -3;
   inset: -3%;
-  background-image: url("/images/about-spiritual.png");
+  background-image: url("../../../public/images/about-spiritual.webp");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;

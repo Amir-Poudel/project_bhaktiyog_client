@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -120 240 240" fill="none" stroke="#decba8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <defs><g id="ray"><path d="M0-45 Q-12-58 0-73 Q12-58 0-45Z"/><path d="M0-79 a6 6 0 1 0 .01 0 M0-99 a3 3 0 1 0 .01 0" stroke-width=".75"/></g></defs>
+  <circle r="23"/>
+  <circle r="35"/>
+  <circle r="40"/>
+  <circle r="109"/>
+  <use href="#ray" transform="rotate(0)"/>
+  <use href="#ray" transform="rotate(18)"/>
+  <use href="#ray" transform="rotate(36)"/>
+  <use href="#ray" transform="rotate(54)"/>
+  <use href="#ray" transform="rotate(72)"/>
+  <use href="#ray" transform="rotate(90)"/>
+  <use href="#ray" transform="rotate(108)"/>
+  <use href="#ray" transform="rotate(126)"/>
+  <use href="#ray" transform="rotate(144)"/>
+  <use href="#ray" transform="rotate(162)"/>
+  <use href="#ray" transform="rotate(180)"/>
+  <use href="#ray" transform="rotate(198)"/>
+  <use href="#ray" transform="rotate(216)"/>
+  <use href="#ray" transform="rotate(234)"/>
+  <use href="#ray" transform="rotate(252)"/>
+  <use href="#ray" transform="rotate(270)"/>
+  <use href="#ray" transform="rotate(288)"/>
+  <use href="#ray" transform="rotate(306)"/>
+  <use href="#ray" transform="rotate(324)"/>
+  <use href="#ray" transform="rotate(342)"/>
+</svg>

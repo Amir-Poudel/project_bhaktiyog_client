@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -120 240 240" fill="none" stroke="#decba8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <defs><g id="ray"><path d="M0-40 Q-19-55-15-81 Q-11-100 0-101 Q13-100 15-81 Q19-55 0-40Z"/><path d="M0-52 Q-15-74 0-91 Q15-74 0-52Z" stroke-width=".75"/></g></defs>
+  <circle r="21"/>
+  <circle r="37"/>
+  <circle r="108"/>
+  <use href="#ray" transform="rotate(0)"/>
+  <use href="#ray" transform="rotate(22.5)"/>
+  <use href="#ray" transform="rotate(45)"/>
+  <use href="#ray" transform="rotate(67.5)"/>
+  <use href="#ray" transform="rotate(90)"/>
+  <use href="#ray" transform="rotate(112.5)"/>
+  <use href="#ray" transform="rotate(135)"/>
+  <use href="#ray" transform="rotate(157.5)"/>
+  <use href="#ray" transform="rotate(180)"/>
+  <use href="#ray" transform="rotate(202.5)"/>
+  <use href="#ray" transform="rotate(225)"/>
+  <use href="#ray" transform="rotate(247.5)"/>
+  <use href="#ray" transform="rotate(270)"/>
+  <use href="#ray" transform="rotate(292.5)"/>
+  <use href="#ray" transform="rotate(315)"/>
+  <use href="#ray" transform="rotate(337.5)"/>
+</svg>

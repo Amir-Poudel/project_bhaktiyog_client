@@ -1,17 +1,54 @@
-import type { Metadata } from "next";
-import AboutUsClient from "@/components/client/about-us/AboutUsClient";
-import Footer from "@/components/client/layout/footer";
+import Image from "next/image";
+import { PageHero } from "@/components/client/Content";
+import { offices } from "@/data/site-content";
+import styles from "./contact.module.css";
 
-export const metadata: Metadata = {
-  title: "सम्पर्क | भक्तियोग फाउन्डेसन नेपाल",
-  description:
-    "ॐ सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत्। ॐ शान्तिः शान्तिः शान्तिः।",
-};
-
-export default function ContactUs() {
+export default function ContactPage() {
   return (
-    <main>
-      {/* <h1>Contact us</h1> */}
+    <main id="main-content" className={styles.page}>
+      <PageHero
+        title="सम्पर्क गर्नुहोस्"
+        lead="हाम्रा कार्यालय र अभियानबारे जानकारीका लागि हामीसँग जोडिनुहोस्।"
+      />
+      <section className={`site-container mandala-section motif-vine ${styles.offices}`} aria-labelledby="office-heading">
+        <header className={styles.intro}>
+          <span>हामीसँग जोडिनुहोस्</span>
+          <h2 id="office-heading">हाम्रा सम्पर्क कार्यालयहरू</h2>
+          <p>आफूलाई सहज हुने कार्यालयमा फोनमार्फत सम्पर्क गर्नुहोस्।</p>
+        </header>
+        <div className={styles.grid}>
+          {offices.map((office) => (
+            <article className={styles.card} key={office.tel}>
+              <header className={styles.cardHeader}>
+                <span className={styles.tile}>
+                  <Image src="/images/contact/pin.svg" width={24} height={24} alt="" />
+                </span>
+                <div>
+                  <span className={styles.region}>{office.region}</span>
+                  <h3>{office.title}</h3>
+                </div>
+              </header>
+              <p className={styles.address}>{office.address}</p>
+              {office.contact && <p className={styles.person}>{office.contact}</p>}
+              <a className={styles.call} href={`tel:${office.tel}`} aria-label={`${office.title}: ${office.phone} मा फोन गर्नुहोस्`}>
+                <span className={styles.number}>
+                  <Image src="/images/contact/phone.svg" width={20} height={20} alt="" />
+                  {office.phone}
+                </span>
+                <span className={styles.action}>
+                  फोन गर्नुहोस्
+                  <Image src="/images/contact/arrow.svg" width={18} height={18} alt="" />
+                </span>
+              </a>
+            </article>
+          ))}
+        </div>
+        <p className={styles.notice}>
+          <Image src="/images/contact/info.svg" width={22} height={22} alt="" />
+          हाल अनलाइन सन्देश पठाउने सुविधा उपलब्ध छैन। कृपया माथिको फोन नम्बरमा सम्पर्क गर्नुहोस्।
+        </p>
+        <span aria-hidden="true" className="mandala-seal motif-star" />
+      </section>
     </main>
   );
 }

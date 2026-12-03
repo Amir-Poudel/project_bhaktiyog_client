@@ -1,0 +1,159 @@
+.mission {
+  --mission-wide-type: clamp(2rem, 1.4rem + 1.6vw, 3rem);
+  --mission-heading-type: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
+  --mission-section-space: clamp(3rem, 6vw, 5.5rem);
+  font-size: 1.0625rem;
+}
+
+.mission p, .mission blockquote, .mission figure { margin: 0; }
+.mission h1, .mission h2 { margin: 0; font-weight: 700; }
+.mission h2 { font-size: var(--mission-heading-type); }
+.mission .eyebrow { color: var(--color-gold-deep); font-size: .875rem; font-weight: 600; }
+
+.hero {
+  display: grid;
+  min-height: 360px;
+  align-items: start;
+  padding-block: clamp(3.5rem, 5.2vw, 4.6875rem) 48px;
+  background: var(--inner-hero-backdrop) center 48% / cover no-repeat #24160f;
+  color: #fff;
+  text-align: center;
+}
+.mission .hero h1 { margin-top: 13px; color: inherit; font-size: var(--mission-wide-type); }
+.hero h1::after, .integratedCopy h2::after {
+  display: block;
+  width: 64px;
+  height: 2px;
+  background: var(--color-gold);
+  content: "";
+}
+.hero h1::after { margin: 18px auto 24px; }
+.heroLead, .visionLead, .welfareLead { font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); }
+
+.integrated { padding-block: var(--mission-section-space) clamp(3rem, 5vw, 4.5rem); }
+.pillarLayout, .welfareLayout { display: grid; align-items: start; }
+.pillarLayout { grid-template-columns: minmax(0, 650fr) minmax(0, 600fr); gap: clamp(32px, 4.86vw, 70px); }
+.integratedCopy h2, .welfare h2 { margin-top: 10px; }
+.integratedCopy h2::after { width: 56px; margin-block: 19px 22px; }
+.integratedCopy > p + p { margin-top: 32px; }
+
+.pillars, .visionCards { margin: 0; padding: 0; list-style: none; }
+.pillars { display: grid; gap: 20px; }
+.card {
+  min-width: 0;
+  border: 1px solid var(--color-hairline-soft);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+.card h3 { margin: 0; font-size: 1.3125rem; font-weight: 600; line-height: 1.8; }
+.icon, .greenIcon {
+  display: grid;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--color-gold-soft);
+}
+.greenIcon { background: var(--color-green-soft); }
+.pillars .card { display: flex; min-height: 98px; align-items: center; gap: 20px; padding: 13px 23px; }
+.pillars .card p { color: var(--color-muted); }
+.pillars .greenIcon + div h3 { color: var(--color-green); }
+
+.welfare, .commitment { background: var(--color-sand); }
+.welfare { padding-block: clamp(3rem, 5.28vw, 4.75rem) 26px; }
+.welfareLayout { grid-template-columns: minmax(0, 840fr) minmax(0, 480fr); }
+.welfareLayout > div:first-child { max-width: 760px; margin-right: 32px; }
+.welfare .welfareLead { margin-block: 18px clamp(20px, 2.65vw, 38px); }
+.welfareMotto {
+  display: grid;
+  min-height: 190px;
+  align-content: start;
+  gap: 21px;
+  padding: 16px 12px 20px clamp(16px, 3.2vw, 46px);
+  border-inline-start: 1px solid var(--color-hairline);
+  text-align: center;
+}
+.motto { color: var(--color-maroon); font-size: var(--mission-heading-type); font-weight: 700; line-height: 1.4; }
+.translation, .visionLead { color: var(--color-muted); }
+
+.vision { padding-block: clamp(3rem, 5.56vw, 5rem) 31px; }
+.centeredHeading { text-align: center; }
+.centeredHeading h2 { margin-top: 9px; font-size: var(--mission-wide-type); }
+.vision .visionLead { margin-top: 10px; }
+.visionCards {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: clamp(24px, 3.26vw, 47px);
+}
+.visionCards .card { grid-column: span 2; min-height: 204px; padding: 23px; }
+.visionCards .card:nth-child(7) { grid-column: 2 / span 2; }
+.visionCards .card h3 { margin: 15px 0 4px; }
+.mission .visionSummary { max-width: 1200px; margin: 28px auto 0; text-align: center; }
+
+.commitment { padding-block: clamp(3rem, 5.28vw, 4.75rem) 44px; }
+.commitmentContent { max-width: 1200px; }
+.commitment .primaryQuote {
+  display: flex;
+  min-height: 304px;
+  flex-direction: column;
+  margin-top: 23px;
+  padding: 14px clamp(24px, 4.16vw, 60px) 21px;
+  border-radius: 24px;
+  background: var(--color-gold-soft);
+  color: var(--color-maroon);
+}
+.quoteMark {
+  margin-inline-start: -20px;
+  color: var(--color-gold-deep);
+  font-size: 4.25rem;
+  font-weight: 700;
+  line-height: 62px;
+}
+.primaryQuote blockquote { font-size: clamp(1.25rem, 1.05rem + .6vw, 1.625rem); font-weight: 700; line-height: 1.4; }
+.primaryQuote figcaption { margin-top: auto; padding-top: 24px; font-weight: 600; }
+.secondaryQuotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: clamp(24px, 3.2vw, 46px);
+}
+.secondaryQuotes blockquote {
+  min-height: 104px;
+  padding-inline: 20px 12px;
+  border-inline-start: 2px solid var(--color-gold);
+  color: var(--color-maroon);
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+}
+.closingMotto { margin-top: clamp(24px, 2.65vw, 38px); text-align: center; }
+.closingMotto .translation { margin-top: 13px; }
+
+.mission :global(.contact-callout) { padding-block: 43px 48px; }
+.mission :global(.contact-callout)::after { content: none; }
+.mission :global(.contact-callout) h2 { margin-bottom: 18px; font-size: var(--mission-heading-type); }
+.mission :global(.contact-callout) p { color: var(--color-on-dark-muted); }
+.mission :global(.contact-callout .site-button) { min-width: 176px; flex-shrink: 0; }
+
+@media (max-width: 1000px) {
+  .desktopBreak { display: none; }
+  .visionCards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visionCards .card, .visionCards .card:nth-child(7) { grid-column: auto; }
+}
+
+@media (max-width: 767px) {
+  .hero { min-height: 0; padding-block: 48px; }
+  .pillarLayout, .welfareLayout, .secondaryQuotes { grid-template-columns: minmax(0, 1fr); }
+  .welfare { padding-bottom: 48px; }
+  .welfareLayout > div:first-child { margin-right: 0; }
+  .welfareMotto { min-height: auto; margin-top: 28px; padding: 24px 0 0; border-inline-start: 0; border-top: 1px solid var(--color-hairline); gap: 10px; }
+  .welfareMotto br { display: none; }
+  .secondaryQuotes blockquote { min-height: 0; }
+  .commitment .primaryQuote { min-height: 0; }
+  .quoteMark { margin-inline-start: 0; }
+}
+
+@media (max-width: 540px) {
+  .visionCards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .visionCards .card { min-height: 0; }
+}

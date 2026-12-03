@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bhakti Yog Foundation Nepal
 
-## Getting Started
+Use Node.js 24 and install dependencies with `npm ci`. Start the local site with
+`npm run dev`. For ordinary Next.js hosting use `npm run build` and `npm start`.
 
-First, run the development server:
+## GitHub Pages
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Select **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+The [Pages workflow](.github/workflows/pages.yml) builds and deploys on pushes
+to `main`, or can be run manually. It uses the Pages URL to set the repository
+base path. No generated output needs to be committed.
+
+The public foundation pages are static. Login requires a separately hosted
+HTTPS API: set the repository Actions variable `NEXT_PUBLIC_API_URL` to the
+public API URL before building, and configure that backend to allow credentialed
+requests from the Pages origin. Pages does not host the backend.
+
+To reproduce the Pages export locally (PowerShell):
+
+```powershell
+$env:GITHUB_PAGES = "true"
+$env:NEXT_PUBLIC_BASE_PATH = "/project_bhaktiyog_client"
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The generated site is in `out/`. Serve it **under the configured base path** to
+test it, or build with an empty base path for a domain-root static preview.

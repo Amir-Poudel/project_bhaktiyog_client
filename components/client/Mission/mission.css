@@ -19,7 +19,7 @@
   pointer-events: none;
   z-index: -2;
   overflow: hidden;
-  background-image: url("/images/wow.png");
+  background-image: url("../../../public/images/wow.webp");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: 100% 100%;
@@ -187,7 +187,7 @@
   .missionBackdrop {
     inset: auto 0 0;
     height: 300px;
-    background-image: url("/images/wow.png");
+    background-image: url("../../../public/images/wow.webp");
     background-position: center bottom;
     background-size: cover;
   }

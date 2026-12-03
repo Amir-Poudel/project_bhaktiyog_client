@@ -4,42 +4,26 @@ import "./hero.css";
 
 export default function Hero() {
   return (
-    <section className="hero" id="home">
-      {/* Background image */}
-      <Image
-        src="/bhaktiyog_guru.jpg"
-        alt="भक्तियोग फाउन्डेसन नेपालका संस्थापक"
-        fill
-        priority
-        sizes="100vw"
-        className="heroImage"
-      />
-
-      {/* Overlay for readable text */}
-      <div className="heroOverlay" />
-
-      {/* Hero content */}
-      <div className="heroContainer">
+    <section className="hero" id="home" lang="ne">
+      <div className="heroPortrait">
+        <Image
+          src="/images/bhaktiyog_guru.webp"
+          alt="आध्यात्मिक व्यक्तित्वको तस्बिर"
+          fill
+          loading="eager"
+          fetchPriority="high"
+          sizes="(max-width: 767px) 100vw, 740px"
+          className="heroImage"
+        />
+      </div>
+      <div className="heroOverlay" aria-hidden="true" />
+      <div className="heroInner site-container">
         <div className="heroContent">
-          <span className="heroBadge">ॐ सनातन धर्मको संरक्षण</span>
-
-          <h1>भक्तियोग फाउन्डेसन नेपाल</h1>
-
-          <h2>संस्थापक: सनत सञ्जेलजी महाराज</h2>
-
-          <p>
-            भक्ति, ज्ञान, साधना र सेवामार्फत आध्यात्मिक चेतना तथा सकारात्मक समाज
-            निर्माण।
-          </p>
-
+          <h1><span>भक्ति योग</span><span>फाउण्डेशन</span><span>नेपाल</span></h1>
+          <p className="heroLead">आध्यात्मिक जागृति, वैदिक संस्कार, मानव उत्थान र सम्पूर्ण मानव कल्याणको अभियान।</p>
           <div className="heroActions">
-            <Link href="/about-us" className="heroButton primary">
-              हाम्रो परिचय
-            </Link>
-
-            <Link href="#contact" className="heroButton secondary">
-              हामीसँग जोडिनुहोस्
-            </Link>
+            <Link href="/about-us" className="heroButton primary">हाम्रो परिचय <span aria-hidden="true">↗</span></Link>
+            <Link href="/contact-us" className="heroButton secondary">हामीसँग जोडिनुहोस् <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </div>
